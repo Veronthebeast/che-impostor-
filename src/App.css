@@ -228,3 +228,7 @@ button:disabled {
     background-color: #ccc;
     color: var(--color-text);
 }
+
+.back-btn{
+    background-color: #FFB300;
+}

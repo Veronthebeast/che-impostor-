@@ -1,55 +1,54 @@
 // src/components/ResultScreen.jsx
 
 import React from 'react';
-import mateWin from '../assets/mate-win.png';
-const ResultScreen = ({ playerRoles, setGamePhase, secretWord }) => {
-    
-    // 1. Encontrar a TODOS los impostores
+import mateWin from '../assets/mate-win.png'
+const ResultScreen = ({ playerRoles, secretWord, setGamePhase }) => {
+    // Encontrar al impostor
     const impostors = playerRoles.filter(p => p.isImpostor);
-    const impostorNames = impostors.map(p => p.name).join(' y ');
     
-    // 2. Definir los mensajes
-    const resultText = impostors.length > 1 
-        ? `${impostorNames} eran los impostores!`
-        : `${impostorNames} era el impostor!`; 
+    // Mensaje de victoria/derrota (simulado)
+    const impostorFound = true; 
     
-    // NOTA: Para este MVP, asumimos que si llegan a la revelación, los tripulantes ganaron al encontrarlos
-    const victoryMessage = "¡LO ENCONTRARON, CHE!"; 
-
-    const handleRestartRound = () => {
-        setGamePhase('setup'); 
-    };
-
-    const handleVolver = () => {
-        setGamePhase('setup'); 
+    const handleStartNewRound = () => {
+        // LÓGICA 2e: Volver a la fase de setup. Esto hace que App.jsx le pase los nombres guardados a SetupScreen
+        setGamePhase('setup');
     };
 
     return (
-        <div className="result-screen-container">
-            
-            <img className="img-mate-3" src={mateWin} alt="matewin" />
-          
-            <h1 className="victory-message">{victoryMessage}</h1>
-            
-            {/* Quién era el impostor */}
-            <h2 className="result-text">{resultText}</h2>
-            
-            {/* Revela la palabra secreta */}
-            <p className="secret-word-reveal">La palabra era: {secretWord}</p>
+        <div className="result-container">
+            <h1 className="che-impostor-title">¡Che! Impostor</h1>
+            <img className='img-mate-3' src={mateWin} alt="mate" />
+            <div className="result-box">
+                <h2 className="result-title">
+                    {impostorFound ? '¡IMPOSTOR REVELADO!' : '¡MALA SUERTE!'}
+                </h2>
+                
+                <p className="secret-word">
+                    La palabra secreta era: <strong>{secretWord}</strong>
+                </p>
+                
+                <div className="impostor-reveal">
+                    <h3>{impostors.length > 1 ? 'Los Impostores eran:' : 'El Impostor era:'}</h3>
+                    {impostors.map(p => (
+                        <p key={p.name} className="impostor-name">
+                            {p.name}
+                        </p>
+                    ))}
+                </div>
+            </div>
 
-            {/* [cite_start]Botones de acción [cite: 31, 32] */}
             <button 
-                className="action-button primary" 
-                onClick={handleRestartRound}
+                className="new-round-btn"
+                onClick={handleStartNewRound} // Reinicia el juego, precargando nombres
             >
                 Comenzar otra ronda
             </button>
             
             <button 
-                className="action-button secondary" 
-                onClick={handleVolver}
+                className="back-btn"
+                onClick={() => setGamePhase('setup')} 
             >
-                Volver
+                Volver a la Configuración
             </button>
         </div>
     );
